@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angela · 法律 AI 产品经理</title>
+<meta name="description" content="你好，我是 Angela，一名有 7 年产品经验、目前专注法律 AI 的产品经理。这里收录我的产品作品和职业经历。">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.theme==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script defer src="content.js"></script>
+<script defer src="app.js"></script>
+<script defer src="tree.js"></script>
+</head>
+<body id="home">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.3" r="4"/><path d="M4.5 21v-1.5a6 6 0 0 1 6-5h3a6 6 0 0 1 6 5V21"/></symbol>
+<symbol id="rays" viewBox="0 0 39 40"><path d="M5 22Q7 12 11 4M15 26L30 12M20 35L36 31" stroke-width="4" stroke-linecap="round" stroke="currentColor" fill="none"/></symbol>
+</svg>
+<header>
+<div class="wrap bar">
+<a class="brand" href="#home"><img src="logo.svg" width="40" height="40" alt="">Angela</a>
+<nav aria-label="主导航" id="links">
+<a href="#home" aria-current="location">首页</a><a href="#projects">作品</a><a href="#journey">经历</a><a href="#about">关于我</a>
+</nav>
+<div class="utilities">
+<button class="iconBtn" id="theme" aria-label="切换到深色模式">
+<svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9.2 9.2 0 1 1 11 3a7.3 7.3 0 0 0 10 10Z"/></svg>
+<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+</button>
+<button class="iconBtn" id="menu" aria-expanded="false" aria-controls="links" aria-label="菜单"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+</div></div>
+</header>
+<main class="wrap">
+<section class="hero" aria-label="个人简介">
+<div class="intro">
+<h1>你好，我是 <span>Angela<svg viewBox="0 0 245 19" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15Q96 -3 239 10Q241 10 240 12Q117 6 7 18Z" fill="currentColor"/></svg></span></h1>
+<p>我是一名拥有 <strong>7 年经验</strong>的产品经理。<br>从 PHP 开发起步，现在专注于法律 AI 产品。</p>
+<div class="actions">
+<a class="button primary" href="#projects"><svg><use href="#grid"/></svg>查看作品</a>
+<a class="button" href="#about"><svg><use href="#person"/></svg>关于我</a>
+</div></div>
+<img class="portrait" src="angela.webp" alt="戴着圆框眼镜的女孩和趴在电脑旁的小猫" fetchpriority="high">
+</section>
+<section id="projects" class="block">
+<div class="heading">
+<h2>精选作品<svg aria-hidden="true"><use href="#rays"/></svg></h2>
+<div class="views" role="group" aria-label="作品展示方式">
+<button aria-pressed="true" aria-label="网格视图" title="网格视图" data-view="grid"><svg><use href="#grid"/></svg></button>
+<button aria-pressed="false" aria-label="列表视图" title="列表视图" data-view="list"><svg><use href="#list"/></svg></button>
+</div>
+</div>
+<div class="projects" id="cards"></div></section>
+<section id="journey" class="block">
+<div class="heading"><h2>职业成长树<svg aria-hidden="true"><use href="#rays"/></svg></h2>
+<button id="replay" type="button" aria-label="重新播放职业成长树动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.6 10A8.7 8.7 0 1 1 4 16"/></svg>重新生长</button></div>
+<div class="garden"><ol id="entries" aria-label="职业经历"></ol></div>
+</section>
+<section id="about" class="block about">
+<h2>关于我<svg aria-hidden="true"><use href="#rays"/></svg></h2>
+<div class="profile">
+  <div class="stub">
+    <svg class="flight" aria-hidden="true" viewBox="0 0 170 108">
+      <path stroke-dasharray="4 7" stroke-width="2.5" d="M6 96C54 78 49 52 29 59S36 108 93 55"/>
+      <path stroke-width="3.5" d="M77 36 157 9 124 78 109 55 97 67 98 45 77 36ZM98 45l59-36-48 46"/>
+      <path d="M53 10q0 11 11 12-11 0-11 12-1-12-11-12 10-1 11-12Zm92 59q1 9 9 9-9 1-9 10-1-9-9-10 8 0 9-9Z"/>
+    </svg>
+    <div class="experience"><b>7</b> 年</div>
+    <h3>B 端 SaaS 产品经验</h3>
+    <p>多次带产品从 <b>0 到 1</b>，从立项、上线到持续迭代和商业化，全程负责。</p>
+  </div>
+  <div class="practice">
+    <h3>我主导过的 AI 产品</h3>
+    <div id="scenes" role="group" aria-label="选择产品，切换工作流示例"></div>
+    <div class="flow-caption">AI 工作流示例</div>
+    <ol id="workflow" aria-live="polite" aria-atomic="true"></ol>
+  </div>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>© Angela</span><a href="#home">回到顶部</a></footer>
+<dialog aria-labelledby="detail-title"><div class="modal"><button class="iconBtn close" aria-label="关闭" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button><article></article></div></dialog>
+</body></html>
