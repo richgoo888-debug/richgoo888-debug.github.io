@@ -15,16 +15,39 @@ function officialSite(project, label) {
   link.setAttribute('aria-label', '访问 Lawrence 中文官网（新窗口）');
   return link;
 }
+function screenGallery(screens) {
+  const gallery = el('div',null,'screens');
+  const preview = new Image();
+  const controls = el('div',null,'screen-picker');
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','切换小程序截图');
+  for (const [name,src,alt] of screens) {
+    const button = el('button',name);
+    button.onclick = () => {
+      preview.src = src;
+      preview.alt = name + '，' + alt;
+      for (const option of controls.children) {
+        option.setAttribute('aria-pressed',String(option === button));
+      }
+    };
+    controls.append(button);
+  }
+  controls.firstChild.click();
+  gallery.append(preview,controls);
+  return gallery;
+}
 function showProject(project) {
   const body = $('article');
   body.replaceChildren(el('span',project.sample ? '示例项目 · 作品占位' : project.category,'desc'));
   const title = el('h2',project.title);
   title.id = 'detail-title';
-  const image = new Image();
-  image.src = project.image;
-  image.alt = project.imageAlt || '';
-  modal.classList.toggle('spotlight', Boolean(project.url));
-  if (project.url) {
+  const image = project.screens ? screenGallery(project.screens) : new Image();
+  if (!project.screens) {
+    image.src = project.image;
+    image.alt = project.imageAlt || '';
+  }
+  modal.classList.toggle('spotlight', !project.sample);
+  if (!project.sample) {
     const details = el('div',null,'product-copy');
     const features = el('dl',null,'features');
     for (const [name,paragraph] of project.sections) {
@@ -32,7 +55,8 @@ function showProject(project) {
       row.append(el('dt',name),el('dd',paragraph));
       features.append(row);
     }
-    details.append(body.firstChild,title,el('p',project.intro,'summary'),features,officialSite(project,'访问 Lawrence 官网'));
+    details.append(body.firstChild,title,el('p',project.intro,'summary'),features);
+    if (project.url) details.append(officialSite(project,'访问 Lawrence 官网'));
     body.append(image,details);
   } else {
     body.append(title,image);
@@ -50,6 +74,12 @@ for (const project of projects) {
   image.alt = '';
   image.src = project.image;
   thumb.append(image);
+  if (project.wordmark) {
+    const mark = el('span',project.title,'wordmark');
+    mark.setAttribute('aria-hidden','true');
+    mark.append(el('small',project.wordmark));
+    thumb.append(mark);
+  }
   const text = el('span');
   text.append(el('span',project.title,'title'),el('span',project.category + (project.sample?' · 示例项目':''),'desc'));
   card.append(thumb,text);

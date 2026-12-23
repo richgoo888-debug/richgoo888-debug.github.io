@@ -1,4 +1,4 @@
-// 第一项为正式项目，其他项目仍作示例。
+// 仅 Roam 为示例项目。
 const projects = [
   {
     title: 'Lawrence · 法律数字人', category: 'WiseLaw · 法律 AI', image: 'lawrence.webp', sample: false,
@@ -20,11 +20,18 @@ const projects = [
     ]
   },
   {
-    title: 'MORO 咖啡订阅', category: '电商产品', image: 'moro.webp', sample: true,
+    title: '菜芽英语', category: '微信小程序 · 英语学习', image: 'wordgarden.jpg', sample: false,
+    wordmark: 'Word Garden',
+    intro: '每天学 5 个单词，也可以自定目标。',
     sections: [
-      ['产品场景','家里的咖啡豆还没喝完，下一包已经准备发货。用户想推迟一次配送，却只能取消订阅，再从头下单。'],
-      ['产品取舍','把下次发货日期和修改截止时间放在订单首屏。提供「跳过一次」和「调整周期」两个选项，确认前展示未来两次配送日期，同时保留清晰的取消入口。'],
-      ['如何验证','观察用户能否在不取消订阅的情况下推迟一次发货，并准确说出下一次扣款时间。重点检查误操作和重复咨询是否减少。']
+      ['词书','7 本词书，涵盖中小学和四六级'],
+      ['练习','听音选义、单词配对、拼写挑战'],
+      ['复习','自动收录错词，下次优先复习']
+    ],
+    screens: [
+      ['学习首页','wordgarden-home.png','查看每日目标、本周打卡和趣味练习'],
+      ['词书','wordgarden-books.png','书架按词书显示已学和剩余词数'],
+      ['答题','wordgarden-quiz.png','听单词 monitor 的发音，选择正确释义']
     ]
   }
 ];

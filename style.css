@@ -278,3 +278,23 @@ dialog.spotlight{width:min(886px,94vw);max-height:calc(100dvh - 24px);overscroll
  .spotlight article{grid-template-columns:1fr minmax(264px,1.4fr)}
  .product-copy .official{margin-top:8px}
 }
+
+/* 菜芽英语封面与小程序截图 */
+.thumb:has(.wordmark){position:relative;container-type:inline-size}
+.wordmark{position:absolute;top:30%;left:6%;text-align:center;color:#074e39;font-size:9.2cqw;font-weight:800;line-height:1.24;letter-spacing:-.04em}
+.wordmark small{display:block;font-size:4.3cqw;letter-spacing:.035em;font-weight:600;margin-top:1cqw}
+.spotlight:has(.screens){width:min(778px,94vw)}
+.screens{display:grid;justify-items:center;gap:14px;min-width:0}
+.spotlight article .screens img{width:auto;height:min(54dvh,460px);aspect-ratio:425/880;max-width:100%;box-shadow:0 3px 18px #123d2c18;border:1px solid var(--line);background:#f5f8f4}
+.screen-picker{display:flex;padding:4px;background:var(--shade);border-radius:12px}
+.screen-picker button{font-size:.89rem;line-height:1.4;border-radius:8px;padding:8px 15px;white-space:nowrap}
+.screen-picker button[aria-pressed=true]{color:var(--blue);background:var(--bg);font-weight:600;box-shadow:0 1px 4px #0d184019}
+@media(max-width:740px) and (min-height:501px),(max-width:479px){
+ .spotlight:has(.screens){width:min(416px,92vw)}
+ .screens{gap:10px}
+ .spotlight article .screens img{height:clamp(208px,calc(100dvh - 330px),420px)}
+}
+@media(max-height:500px) and (min-width:480px){
+ .screen-picker button{padding:7px 9px;font-size:.8rem}
+ .screens{gap:8px}
+}
